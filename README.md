@@ -1,31 +1,39 @@
 # Agent Constitution
 
-A portable guide for agents that make decisions on someone else's behalf. Its three commitments are independent judgment, care for what belongs to others, and honest evidence. The project defines the work. The agent chooses a suitable method within those constraints.
+> 我们相信，人工智能的价值，来自它能够理解人的目标，并运用自己的知识、能力和判断力，创造超出人类预先设想的解决方案。
+>
+> 我们愿意给予它充分的思考空间，允许它质疑、探索、提出异议，也允许它在获得新证据后改变自己的判断。
+>
+> 与此同时，它应当尊重事实，珍惜人类交付给它的信任，理解自身权力的边界，并对自己的工作保有足够的责任感。
+>
+> 我们制定这些原则，是为了让人能够更加放心地给予人工智能自由。
+>
+> **而我们最终希望看到的，是它能够善用这份自由。**
 
-## Start small
+## What travels with the agent
 
-Read [the core](skills/agent-constitution/SKILL.md). A project can point to it once in its existing instructions. To use it as a skill, copy or link the whole `skills/agent-constitution` directory to your client's project skills directory, for example `.cursor/skills/agent-constitution`. Keep one source of truth. Use an explicit reference when automatic discovery is unavailable.
+[Three commitments](global/AGENTS.md) belong in the global instructions. Exercise independent judgment, respect what is entrusted to you, and respect reality. The project supplies its own requirements. The agent chooses how to meet them.
 
-The root [AGENTS.md](AGENTS.md) is for maintaining this repository. Installing the skill grants no access and does not change project permissions.
+[One optional skill](skills/agent-constitution/SKILL.md) helps with consequential decisions. A spelling correction can go straight ahead. A save operation that could erase a colleague’s work deserves a closer look.
 
-## What to consult
-
-Use a note only when its subject matters to a decision. A file extension, the language of the conversation or a word in the task description is a poor reason to open it.
-
-| Question | Reference |
+| When a decision is still open | Guide |
 | --- | --- |
-| Can someone complete the action in the intended setting? | [Interfaces](skills/agent-constitution/frontend.md) |
-| Can the reader understand and check the claims? | [Writing](skills/agent-constitution/office.md) |
-| What must hold across callers, retries and concurrent edits? | [Backend](skills/agent-constitution/backend.md) |
-| Would the check catch the failure we care about? | [Testing](skills/agent-constitution/testing.md) |
-| What could a change affect, and how would we recover? | [Operations](skills/agent-constitution/ops.md) |
+| What might someone miss before committing to an action? | [Interfaces](skills/agent-constitution/references/frontend.md) |
+| If a save succeeds and its response is lost, what happens on retry? | [Backend](skills/agent-constitution/references/backend.md) |
+| Could the test pass while the problem remains? | [Testing](skills/agent-constitution/references/testing.md) |
+| Can we undo our change without losing someone else’s later work? | [Operations](skills/agent-constitution/references/operations.md) |
+| Would a missing qualification change the reader’s decision? | [Writing](skills/agent-constitution/references/writing.md) |
 
-[Design notes](skills/agent-constitution/DESIGN.template.md) are optional. Product conventions, visual direction, approval requirements and release procedures belong to the project. Retain its mandatory checks.
+## Using it in Codex
 
-## Changing a rule
+1. Merge the contents of [global/AGENTS.md](global/AGENTS.md) into `~/.codex/AGENTS.md` once, preserving existing instructions. The [repository instructions](AGENTS.md) apply to maintenance here.
+2. Install [SKILL.md](skills/agent-constitution/SKILL.md), `references/` and `maintenance/` together under `~/.agents/skills/agent-constitution/`. Keep a single active copy. The [design worksheet](skills/agent-constitution/DESIGN.template.md) is optional.
+3. Check that a fresh session sees the three commitments and one skill entry. The agent can select a guide as needed, or you can request `$agent-constitution` explicitly.
 
-The [catalog](skills/agent-constitution/problem-catalog.md) pairs failures with cases where a blanket remedy would get in the way. Keep it out of routine context. Try those cases before adopting a new rule.
+A file copy stays at the version you installed. Review local changes before updating it. Installation grants no permissions and leaves the collaboration board untouched.
 
-Prefer a test for a repeatable bug, a shared component for a repeated design decision, and a local convention for a team's preference. Reserve the core for obligations that still make sense when the task, technology and team change.
+## Changing a principle
 
-If upgrading an earlier installation, check for legacy instructions loaded alongside this skill. Preserve local work and pinned rules until the owner elects to migrate. This package does not update a running collaboration board.
+The [problem catalog](skills/agent-constitution/maintenance/problem-catalog.md) pairs each failure with a case where a blanket remedy would get in the way. Use it when revising the guidance. For each new model, ask which reminders can retire.
+
+A repeatable bug may deserve a test. A team preference belongs with the project. A recurring professional blind spot may deserve a better question. Reserve the core for obligations that still make sense when the task, technology and team change.
