@@ -30,7 +30,7 @@
 2. Install [SKILL.md](skills/agent-constitution/SKILL.md), `references/` and `maintenance/` together under `~/.agents/skills/agent-constitution/`. Keep a single active copy. The [design worksheet](skills/agent-constitution/DESIGN.template.md) is optional.
 3. Check that a fresh session sees the three commitments and one skill entry. The agent can select a guide as needed, or you can request `$agent-constitution` explicitly.
 
-A file copy stays at the version you installed. Review local changes before updating it. Installation grants no permissions and leaves the collaboration board untouched.
+A file copy stays at the version you installed. Review local changes before updating it. Installation grants no permissions.
 
 ## Changing a principle
 
