@@ -1,59 +1,31 @@
-# agent-constitution
+# Agent Constitution
 
-Behavioral rules for coding agents, packaged as a skill that loads a short core and pulls in a scenario file only when the task needs it.
+A portable guide for agents that make decisions on someone else's behalf. Its three commitments are independent judgment, care for what belongs to others, and honest evidence. The project defines the work. The agent chooses a suitable method within those constraints.
 
-## Layout
+## Start small
 
-```
-AGENTS.md                              pointer (this repo only)
-skills/agent-constitution/
-  SKILL.md                             core, always loaded when the skill triggers
-  frontend.md  office.md  backend.md   scenario files, read when routed
-  testing.md   ops.md
-  DESIGN.template.md                   copy into a project as DESIGN.md
-  problem-catalog.md                   trace or edit rules; not for doing the task
-```
+Read [the core](skills/agent-constitution/SKILL.md). A project can point to it once in its existing instructions. To use it as a skill, copy or link the whole `skills/agent-constitution` directory to your client's project skills directory, for example `.cursor/skills/agent-constitution`. Keep one source of truth. Use an explicit reference when automatic discovery is unavailable.
 
-`AGENTS.md` at the repo root is only a pointer. The core lives in `SKILL.md` so the installed skill and this repo cannot drift into two constitutions. Scenario files extend the core and never repeal it. A project's own `AGENTS.md` overrides both. A project's `DESIGN.md` replaces the frontend forbidden list; that list is the default only when no `DESIGN.md` exists.
+The root [AGENTS.md](AGENTS.md) is for maintaining this repository. Installing the skill grants no access and does not change project permissions.
 
-`problem-catalog.md` is the problem archive (symptoms, mechanism, detection). Every rule cites an id from it (`<!-- P3, R4 -->`). Open it to trace or change a rule, not to execute one.
+## What to consult
 
-## Install
+Use a note only when its subject matters to a decision. A file extension, the language of the conversation or a word in the task description is a poor reason to open it.
 
-Copy or symlink the skill folder:
+| Question | Reference |
+| --- | --- |
+| Can someone complete the action in the intended setting? | [Interfaces](skills/agent-constitution/frontend.md) |
+| Can the reader understand and check the claims? | [Writing](skills/agent-constitution/office.md) |
+| What must hold across callers, retries and concurrent edits? | [Backend](skills/agent-constitution/backend.md) |
+| Would the check catch the failure we care about? | [Testing](skills/agent-constitution/testing.md) |
+| What could a change affect, and how would we recover? | [Operations](skills/agent-constitution/ops.md) |
 
-- One project: `.cursor/skills/agent-constitution`
-- Every project: `~/.cursor/skills/agent-constitution`
+[Design notes](skills/agent-constitution/DESIGN.template.md) are optional. Product conventions, visual direction, approval requirements and release procedures belong to the project. Retain its mandatory checks.
 
-The `description` in `SKILL.md` is the trigger: writing or changing code, UI, pages, HTML, prototypes, slides, docs, reports, email, Chinese copy, APIs, databases, services, tests, deploys, CI, or environments, and editing these rules.
+## Changing a rule
 
-## Use
+The [catalog](skills/agent-constitution/problem-catalog.md) pairs failures with cases where a blanket remedy would get in the way. Keep it out of routine context. Try those cases before adopting a new rule.
 
-1. The agent reads `SKILL.md` (decide, simplicity, surgical edits, verified goals, what the reply may contain).
-2. It reads the scenario file the routing table names:
-   - pages, UI, HTML, slides, prototypes → `frontend.md` and the project's `DESIGN.md` (if there is none, start from `DESIGN.template.md`)
-   - docs, reports, email, Chinese copy → `office.md`
-   - APIs, databases, services → `backend.md`
-   - tests, acceptance → `testing.md`
-   - deploy, env, CI → `ops.md`
-3. Slides: `office.md` owns the words, `frontend.md` the pixels.
-4. Raw check output (screenshots, grep, word counts) goes in `checks.md` or an attachment. The reply states what was delivered, what was verified, and the human-review list.
+Prefer a test for a repeatable bug, a shared component for a repeated design decision, and a local convention for a team's preference. Reserve the core for obligations that still make sense when the task, technology and team change.
 
-Each rule is three parts: the rule, a one-line why, and **The test:** (the mechanical check).
-
-Reversible, in-scope choices are decided, with a one-line reason. Ask only to delete, send, or pay; when ambiguity changes the result; or for taste. One question, with a recommendation. On a visual taste call, `frontend.md` caps that at two options plus a recommendation.
-
-## Sizes
-
-Bytes of the files an agent actually loads:
-
-| File | Bytes | Target |
-| --- | ---: | --- |
-| `SKILL.md` | 2054 | ~2KB |
-| `frontend.md` | 4123 | ~3–4KB |
-| `office.md` | 3970 | ~3–4KB |
-| `backend.md` | 4788 | ~3–4KB |
-| `testing.md` | 3600 | ~3–4KB |
-| `ops.md` | 3367 | ~3–4KB |
-
-`backend.md` is past 4KB. It holds twelve rules, each with a why and a test; cutting further dropped constraints. `SKILL.md` is 6 bytes over 2048 so the headings stay separated. `frontend.md` is 27 bytes over 4096 for the same reason, and so the forbidden-list tokens stay `hero+3 feature cards` and `floating animations` rather than fragments that grep would misread.
+If upgrading an earlier installation, check for legacy instructions loaded alongside this skill. Preserve local work and pinned rules until the owner elects to migrate. This package does not update a running collaboration board.
